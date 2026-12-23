@@ -31,7 +31,7 @@
     <div class="wrap">
       <span class="eyebrow">Privacy policy</span>
       <h1>Your data stays on your iPhone</h1>
-      <p>Last updated: 14 November 2026</p>
+      <p>Last updated: 22 December 2026</p>
     </div>
   </section>
 
@@ -43,7 +43,7 @@
         <li><strong>No accounts, no adverts, no tracking or analytics.</strong></li>
         <li>Your location is used on the phone to measure distances. It is <strong>never tracked, stored with your identity or sold</strong>.</li>
         <li>If you choose to fix a hole by standing on the spot, that one position is sent anonymously so the fix can be checked and shared with other golfers.</li>
-        <li>The camera is only used when you choose to scan a scorecard, and the photo isn’t uploaded or kept.</li>
+        <li>The camera is only used when you choose to scan a scorecard. The photo is sent to our server to be read and isn’t kept.</li>
         <li>Purchases are handled by Apple. We don’t receive your name, email or payment details.</li>
       </ul>
     </div>
@@ -62,7 +62,7 @@
     <p>You can change location access at any time in your iPhone’s Settings &gt; Privacy &amp; Security &gt; Location Services.</p>
 
     <h2>Camera and photos</h2>
-    <p>The camera and photos are only used when you choose to scan a scorecard. The text is read on the phone, and the image isn’t uploaded or kept.</p>
+    <p>The camera and photos are only used when you choose to scan a scorecard. To read handwritten scores, the photo is sent to our server, where an AI model run by Cloudflare (Workers AI) reads the numbers and names on the card and sends them back. Neither our server nor the app keeps the photo. If there’s no signal, the phone reads the card itself and nothing is sent. Names or initials written on the card are used only to fill in the round on your phone.</p>
 
     <h2>Shared course fixes</h2>
     <p>If a green, tee or bunker is in the wrong place, you can fix it by standing on the spot and tapping, for example, <strong>I’m at the front of the green</strong> (in <strong>Fix this hole</strong>). When you do, the app sends our server:</p>
@@ -76,7 +76,7 @@
     <p>Every fix is checked by us before it’s used. Approved fixes are shared with other golfers so the course map improves for everyone; they don’t include the phone ID. Fixes you draw on the map yourself (such as outlines and tapped positions) stay on your phone only.</p>
 
     <h2>Our server</h2>
-    <p>The app’s server runs on Cloudflare (Cloudflare, Inc.), which processes requests on our behalf. As well as course fixes, it looks up scorecards from GolfCourseAPI for the app and keeps a copy of each course’s scorecard for 30 days, so the same course doesn’t need looking up again. Scorecard lookups contain the course name being searched, not anything about you.</p>
+    <p>The app’s server runs on Cloudflare (Cloudflare, Inc.), which processes requests on our behalf. As well as course fixes and reading scorecard photos you choose to scan, it looks up scorecards from GolfCourseAPI for the app and keeps a copy of each course’s scorecard for 30 days, so the same course doesn’t need looking up again. Scorecard lookups contain the course name being searched, not anything about you.</p>
 
     <h2>Services the app talks to</h2>
     <p>To show courses, maps, weather and scorecard data, the app requests information from these services. We only send them what they need to answer the request.</p>
@@ -102,7 +102,7 @@
     <p>Premium subscriptions and the lifetime purchase are handled entirely by Apple through the App Store. We don’t receive your name, email or payment details. You can manage or cancel a subscription at any time in your iPhone’s Settings: tap your name, then <strong>Subscriptions</strong>.</p>
 
     <h2>No accounts, adverts or tracking</h2>
-    <p>The app has no accounts and shows no adverts. It doesn’t use third-party analytics or tracking, and we don’t sell your data. Apart from approved course fixes (which contain no personal details), nothing is shared with anyone.</p>
+    <p>The app has no accounts and shows no adverts. It doesn’t use third-party analytics or tracking, and we don’t sell your data. Apart from approved course fixes (which contain no personal details) and scorecard photos you choose to scan (read on our server, as above), nothing is shared with anyone.</p>
     <p>If you choose to share analytics with app developers in your iPhone’s settings, Apple may share anonymous crash reports with us. These don’t identify you.</p>
 
     <h2>Children</h2>

@@ -53,6 +53,30 @@ var APP_STORE_URL = "";   // paste your App Store link here when the app goes li
     } catch (e) {}
   }
   send({ pv: pv, path: location.pathname, ref: document.referrer });
+
+  // Which sections were actually looked at (Pricing, FAQ, each guide chapter…): a section counts once it has been
+  // at least a third on screen (or, for a tall one, fills 40% of the screen) for a second and a half,
+  // whether scrolled to or opened from a link.
+  if ("IntersectionObserver" in window) {
+    var seen = {}, timers = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var id = e.target.id;
+        if (seen[id]) return;
+        var enough = e.intersectionRect.height >= Math.min(e.boundingClientRect.height * 0.33, window.innerHeight * 0.4);
+        if (e.isIntersecting && enough) {
+          if (timers[id]) return;
+          timers[id] = setTimeout(function () {
+            seen[id] = true; io.unobserve(e.target);
+            send({ pv: Math.random().toString(36).slice(2, 12) + Date.now().toString(36),
+                   path: location.pathname + "#" + id, ref: "" });
+          }, 1500);
+        } else { clearTimeout(timers[id]); timers[id] = null; }
+      });
+    }, { threshold: [0, 0.1, 0.2, 0.33, 0.5, 0.75, 1] });
+    var sections = document.querySelectorAll("section[id]");
+    for (var i = 0; i < sections.length; i++) io.observe(sections[i]);
+  }
   // time the page was actually on screen (not while the tab was hidden)
   var shown = 0, since = document.visibilityState === "visible" ? Date.now() : null;
   document.addEventListener("visibilitychange", function () {

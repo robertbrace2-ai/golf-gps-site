@@ -35,3 +35,32 @@ var APP_STORE_URL = "";   // paste your App Store link here when the app goes li
     for (var k = 0; k < notes.length; k++) notes[k].style.display = "none";
   }
 })();
+
+/* ---------- Visit counts (for our own admin page) ----------
+   Tells our server which page was opened, where the visitor came from, and how long the page was
+   looked at. No cookies and nothing stored on the visitor's device; IP addresses aren't kept.
+   Skipped if the browser asks not to be tracked (Do Not Track / Global Privacy Control). */
+(function () {
+  if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+  if (location.hostname !== "1stgolfgps.co.uk" && location.hostname !== "www.1stgolfgps.co.uk") return;
+  var ENDPOINT = "https://golf-gps.robertbrace2.workers.dev/hit";
+  var pv = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+  function send(data) {
+    var body = JSON.stringify(data);
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "text/plain" }))) return;
+      fetch(ENDPOINT, { method: "POST", body: body, keepalive: true, headers: { "Content-Type": "text/plain" } });
+    } catch (e) {}
+  }
+  send({ pv: pv, path: location.pathname, ref: document.referrer });
+  // time the page was actually on screen (not while the tab was hidden)
+  var shown = 0, since = document.visibilityState === "visible" ? Date.now() : null;
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") {
+      if (since) { shown += Date.now() - since; since = null; }
+      send({ pv: pv, seconds: shown / 1000 });
+    } else {
+      since = Date.now();
+    }
+  });
+})();

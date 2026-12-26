@@ -353,3 +353,11 @@ p { margin: 0 0 1em; }
 }
 .step--wide.is-open { grid-template-columns: 1fr; align-items: start; }
 .step--wide.is-open img { max-width: 640px; }
+
+/* QR code to get the app on your phone: only on computer-sized screens */
+.qr-box { display: none; align-items: center; gap: 14px; margin-top: 20px; padding: 12px 14px; border-radius: 14px;
+  background: rgba(255,255,255,0.06); max-width: 360px; }
+.qr-box img { width: 112px; height: 112px; border-radius: 8px; background: #fff; padding: 4px; }
+.qr-box p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+.qr-box b { color: inherit; }
+@media (min-width: 900px) and (hover: hover) { .qr-box { display: flex; } }
